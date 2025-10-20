@@ -1,22 +1,30 @@
 {% extends 'base.html' %}
 {% block title %}{{ title }}{% endblock %}
 {% block content %}
- <h1>Posts ({{ posts.count }})</h1>
- {% if messages %}
-      <ul>
-         {% for message in messages %}
-            <li>{{ message }}</li>
-         {% endfor %}
-      </ul>
-   {% endif %}
-   <hr>
- <ul>
-   {% for post in posts %}
-      <li>
-         <a href="{% url 'post_view' post.pk %}">{{ post.title }}</a>
-      </li>
-   {% empty %}
-      <p>No post yet.</p>
-   {% endfor %}
- </ul>
+
+<div class="container mt-4">
+  <h2 class="mb-4">Posts ({{ posts.count }})</h2>
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-info alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <div class="list-group">
+    {% for post in posts %}
+      <a href="{% url 'post_view' post.pk %}" class="list-group-item list-group-item-action mb-2">
+        <h5 class="mb-1 fw-bold">{{ post.title }}</h5>
+        <p class="mb-1 text-muted">{{ post.body|truncatechars:100 }}</p>
+        <small class="text-secondary">Posted {{ post.created_at|timesince }} ago</small>
+      </a>
+    {% empty %}
+      <div class="alert alert-warning">No posts yet.</div>
+    {% endfor %}
+  </div>
+</div>
+
 {% endblock %}

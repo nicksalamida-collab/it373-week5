@@ -23,7 +23,7 @@ class Comment(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"Comment by {self.author} on {self.post_id}."
+        return f"Comment by {self.author} on {self.post.title}"
 
 class Student(models.Model):
     first_name = models.CharField(max_length=100)
@@ -40,6 +40,7 @@ class Course(models.Model):
     def __str__(self):
         return f"{self.code} - {self.title}"
 
+
 class Enrollment(models.Model):
     student = models.ForeignKey(Student, on_delete=models.CASCADE)
     course = models.ForeignKey(Course, on_delete=models.CASCADE)
@@ -49,4 +50,4 @@ class Enrollment(models.Model):
         unique_together = ('student', 'course')
     
     def __str__(self):
-        return f"{self.student.first_name} {self.student.first_name} - {self.course.code}"
+        return f"{self.student.first_name} {self.student.last_name} - {self.course.code}"

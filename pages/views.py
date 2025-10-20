@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponseBadRequest
 from django.contrib import messages
-from pages.forms import PostForm
+from pages.forms import PostForm, CommentForm 
 from pages.models import Post
 
 # Create your views here.
@@ -27,7 +27,6 @@ def server_error_view(request):
     return render(request, '500.html', status=500)
 
 def post_list(request):
-    # Model.objects.all()
     posts = Post.objects.all()
     context = {
         'posts': posts,
@@ -47,10 +46,31 @@ def post_create(request):
         form = PostForm()
     return render(request, 'post_form.html', {'form': form})
 
+# ✅ UPDATED VIEW — now includes comment form and logic
 def post_view(request, pk):
-    # post = get_object_or_404(Post, pk=pk)
-    post = Post.objects.get(pk=pk)
-    return render(request, 'post_view.html', {'post': post})
+    post = get_object_or_404(Post, pk=pk)
+    comments = post.comments.all().order_by('-created_at')  # get related comments
+
+    if request.method == 'POST':
+        form = CommentForm(request.POST)
+        if form.is_valid():
+            comment = form.save(commit=False)
+            comment.post = post  # link comment to the current post
+            comment.save()
+            messages.success(request, 'Your comment has been added.')
+            return redirect('post_view', pk=post.pk)
+        else:
+            messages.error(request, 'Please correct the errors below.')
+    else:
+        form = CommentForm()
+
+    context = {
+        'post': post,
+        'comments': comments,
+        'form': form,
+        'title': post.title,
+    }
+    return render(request, 'post_view.html', context)
 
 def post_update(request, pk):
     post = get_object_or_404(Post, pk=pk)
@@ -64,7 +84,6 @@ def post_update(request, pk):
     else:
         form = PostForm(instance=post)
     return render(request, 'post_form.html', {'form': form})
-
 
 def post_delete(request, pk):
     post = get_object_or_404(Post, pk=pk)

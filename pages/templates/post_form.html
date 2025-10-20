@@ -1,20 +1,57 @@
 {% extends 'base.html' %}
 {% block title %}
-   {{ form.instance.pk|yesno:"Edit Post, Create New Post" }}
+  {{ form.instance.pk|yesno:"Edit Post, Create New Post" }}
 {% endblock %}
+
 {% block content %}
-   {% if messages %}
-      <ul>
-         {% for message in messages %}
-            <li>{{ message }}</li>
-         {% endfor %}
-      </ul>
-   {% endif %}
-   <hr>
-   <h1>{{ form.instance.pk|yesno:"Edit Post, Create New Post" }}</h1>
-   <form method="POST">
+<div class="container mt-4">
+  
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-info alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <div class="card p-4 shadow-sm">
+    <h2 class="mb-3">
+      {{ form.instance.pk|yesno:"Edit Post, Create New Post" }}
+    </h2>
+
+    <form method="POST" novalidate>
       {% csrf_token %}
-      {{ form.as_p }}
-      <button type="submit">{{ form.instance.pk|yesno:"Update, Save" }}</button>
-   </form>
+
+      <div class="mb-3">
+        {{ form.title.label_tag }}
+        {{ form.title }}
+        {% if form.title.errors %}
+          <div class="text-danger small">
+            {% for error in form.title.errors %}
+              {{ error }}
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="mb-3">
+        {{ form.body.label_tag }}
+        {{ form.body }}
+        {% if form.body.errors %}
+          <div class="text-danger small">
+            {% for error in form.body.errors %}
+              {{ error }}
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <button type="submit" class="btn btn-primary">
+        {{ form.instance.pk|yesno:"Update, Save" }}
+      </button>
+      <a href="{% url 'post_list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+</div>
 {% endblock %}

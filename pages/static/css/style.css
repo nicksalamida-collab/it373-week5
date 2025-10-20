@@ -1,3 +1,43 @@
-body { font-family: system-ui, Arial, sans-serif; margin: 2rem; }
-nav a { margin-right: .75rem; text-decoration: none; }
-h1 { margin: 0 0 1rem; }
+/* --- Error Highlight Styles --- */
+.errorlist {
+    color: red;
+    list-style: none;
+    font-size: 0.9em;
+    margin-bottom: 8px;
+}
+
+input.is-invalid,
+textarea.is-invalid {
+    border: 2px solid red !important;
+    background-color: #ffe6e6 !important;
+}
+
+/* --- CSRF Rejection Banner --- */
+.csrf-error {
+    background-color: #ffdddd;
+    color: #b30000;
+    padding: 10px;
+    border: 1px solid red;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* --- Navbar Styling --- */
+.navbar {
+    background-color: #212529 !important;
+}
+
+.navbar .nav-link:hover {
+    color: #0d6efd !important;
+}
+
+/* --- Footer Styling --- */
+.footer {
+    background-color: #f8f9fa;
+    padding: 10px 0;
+}
+
+/* --- Main Container --- */
+main, .container {
+    font-family: Arial, sans-serif;
+}

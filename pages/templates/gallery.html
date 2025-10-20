@@ -1,14 +1,23 @@
 {% extends 'base.html' %}
 {% block title %}Gallery{% endblock %}
 {% load static %}
+
 {% block content %}
- <h1>Gallery</h1>
- <div style="display:flex;gap:1rem;flex-wrap:wrap;">
- {% for fn in images %}
- <figure>
- <img src="{% static 'img/' %}{{ fn }}" alt="{{ fn }}" width="200">
- <figcaption>{{ fn }}</figcaption>
- </figure>
- {% endfor %}
- </div>
+<div class="container mt-4">
+  <h2 class="mb-4 text-center">Gallery</h2>
+  <div class="row">
+    {% for fn in images %}
+    <div class="col-sm-6 col-md-4 col-lg-3 mb-4 d-flex justify-content-center">
+      <div class="card shadow-sm" style="width: 18rem;">
+        <img src="{% static 'img/' %}{{ fn }}" class="card-img-top rounded" alt="{{ fn }}">
+        <div class="card-body text-center">
+          <p class="card-text fw-semibold">{{ fn }}</p>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <p class="text-center text-muted">No images available.</p>
+    {% endfor %}
+  </div>
+</div>
 {% endblock %}

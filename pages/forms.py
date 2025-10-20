@@ -1,5 +1,6 @@
 from django import forms
-from .models import Post
+from .models import Post, Comment  # import Comment model too
+
 
 class PostForm(forms.ModelForm):
     class Meta:
@@ -13,3 +14,21 @@ class PostForm(forms.ModelForm):
         if len(t) < 3:
             raise forms.ValidationError('Title too short.')
         return t
+
+
+# ➕ Add this new CommentForm
+class CommentForm(forms.ModelForm):
+    class Meta:
+        model = Comment
+        fields = ['author', 'text']
+        widgets = {
+            'author': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Your name'
+            }),
+            'text': forms.Textarea(attrs={
+                'class': 'form-control',
+                'placeholder': 'Write your comment here...',
+                'rows': 3
+            }),
+        }
